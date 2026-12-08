@@ -1,4 +1,4 @@
-# Starts the Unity editor for tools/hooks/pre-push on Windows without letting it
+# Starts the Unity editor for tools/tests/run-unity-tests.sh on Windows without letting it
 # take the keyboard and mouse from whatever the user is doing.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File unity-background.ps1 <Unity.exe> <arguments...>
@@ -12,7 +12,7 @@
 # graphics device: nothing else about the editor changes.
 #
 # The editor also goes in a job object that ends with this script, so stopping
-# the script (the hook does that on Ctrl-C and on a stalled run) stops the editor
+# the script (the test script does that on Ctrl-C and on a stalled run) stops the editor
 # and everything it started. The script exits with the editor's exit code.
 
 $ErrorActionPreference = 'Stop'
@@ -150,6 +150,6 @@ $commandLine = ($args | ForEach-Object {
 try {
     exit [BackgroundProcess]::Run($commandLine)
 } catch {
-    [Console]::Error.WriteLine("pre-push: could not start the editor in the background: $($_.Exception.Message)")
+    [Console]::Error.WriteLine("unity-tests: could not start the editor in the background: $($_.Exception.Message)")
     exit 1
 }

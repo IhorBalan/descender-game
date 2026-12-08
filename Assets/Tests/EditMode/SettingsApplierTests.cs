@@ -63,7 +63,7 @@ namespace Descender.Tests
         {
             if (!Application.isBatchMode)
             {
-                Assert.Ignore("Only a command-line run is silenced this way; the pre-push hook runs this one.");
+                Assert.Ignore("Only a command-line run is silenced this way; the test script runs this one.");
             }
             SettingsApplier.Muted = false;
             SettingsApplier.Apply(new SettingsData { volume = 1f });

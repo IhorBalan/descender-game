@@ -383,6 +383,22 @@ follow in order.
   so threads could at least run the format check. Declined by the owner.
 - **Undo**: create that environment and move the format check back into
   cloud threads; the Unity tests still need a machine with the editor.
+- **Amended by D-0012** (2026-12-08): the Unity tests no longer gate a
+  merge, so cloud threads merge on green CI and review; the Windows PC is
+  for work that needs the editor.
+
+### D-0012: the Unity tests are opt-in, not a merge gate
+
+- **Decided** (2026-12-08, Ihor): the pre-push hook ran the Unity EditMode and
+  PlayMode tests on every push, about ten minutes with the editor closed, and
+  every merge waited on it. To speed up delivery the hook now runs only the
+  format check, and the tests run on demand (`sh tools/tests/run-unity-tests.sh`)
+  from time to time, before a tag, or when something breaks. Tasks merge on
+  green CI and the Claude review. The tests are kept and still maintained.
+- **Alternative**: keep the gate, or run the tests in CI (needs the Unity
+  licence secrets or a self-hosted runner, which the project does not keep).
+- **Undo**: make `tools/hooks/pre-push` call `tools/tests/run-unity-tests.sh`
+  unconditionally and restore the merge rule in `CLAUDE.md`.
 
 ### D-0004: the drop into Ruined Earth comes with the Warden (M4), not M1
 
@@ -509,32 +525,41 @@ What a task must pass before it merges, and how a thread runs it.
 
 | Check | Where it runs | Needs Unity | Command |
 | --- | --- | --- | --- |
-| EditMode tests (323 after T-0044) | pre-push hook, developer machine | yes | `sh tools/hooks/pre-push` (or `Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults Logs/pre-push-EditMode.xml -logFile Logs/pre-push-EditMode.log`) |
-| PlayMode tests (159 after T-0044; `ParadiseRunTests` runs the whole region at one physics step per frame, about 20 s real for the 20-minute run, logging its progress every two game minutes) | pre-push hook, developer machine | yes; `-nographics` except the `[Category("Rendering")]` ones | the hook runs them in two launches; alone, the EditMode command with `-testPlatform PlayMode -testCategory "!Rendering"`, then `-testCategory Rendering` without `-nographics` |
-| C# format | GitHub Actions `Tests / C# format` on every PR and push to `main` | no | `csharpier check Assets` (CSharpier 1.0.3, needs the .NET SDK) |
+| EditMode tests (323 after T-0044) | on demand, developer machine; not a merge gate (D-0012) | yes | `sh tools/tests/run-unity-tests.sh` (or `Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults Logs/unity-tests-EditMode.xml -logFile Logs/unity-tests-EditMode.log`) |
+| PlayMode tests (159 after T-0044; `ParadiseRunTests` runs the whole region at one physics step per frame, about 20 s real for the 20-minute run, logging its progress every two game minutes) | on demand, developer machine; not a merge gate (D-0012) | yes; `-nographics` except the `[Category("Rendering")]` ones | the script runs them in two launches; alone, the EditMode command with `-testPlatform PlayMode -testCategory "!Rendering"`, then `-testCategory Rendering` without `-nographics` |
+| C# format | GitHub Actions `Tests / C# format` on every PR and push to `main`; also the pre-push hook when CSharpier is installed | no | `csharpier check Assets` (CSharpier 1.0.3, needs the .NET SDK) |
 | Claude review | GitHub Actions `Claude Code Review / review` on every non-draft PR | no | governed by `REVIEW.md` |
 | Python tools | GitHub Actions `Tests / Python tools` on every PR and push to `main` | no | `python3 -I tools/unity/check_tools.py` (every `tools/` module imports and names no Godot path) and `python3 -I tools/unity/build_prefabs.py && git diff --exit-code --stat` (the committed prefabs and assets are the script's own output) |
 
+**A task merges on green GitHub checks (format, Python tools) and a Claude
+review with no blocking findings.** The Unity tests do not gate pushes or
+merges (D-0012): the owner runs them from time to time, before a tag, or when
+something breaks, and a failure found that way becomes a task.
+
 The pre-push hook is installed per clone with `git config core.hooksPath
-tools/hooks`. It finds the editor named in `ProjectSettings/ProjectVersion.txt`
-(6000.6.8f1) under the Unity Hub folder, or at `UNITY_EDITOR`. It refuses to
-run while the same project folder is open in an editor, and says so rather
-than closing it; a batch-mode editor left on the project by an earlier run is
-killed. Never skip it with `SKIP_UNITY_TESTS=1` or `--no-verify`. The tests
-run headless in batch mode (`-runTests`, three launches: EditMode and the
-non-rendering PlayMode tests with `-nographics`, `[Category("Rendering")]`
-PlayMode tests without it, offscreen), each with a 10-minute limit. Test runs
-make no sound: `SettingsApplier` holds the listener at zero in any batch-mode
-run, with `MuteDuringTests` and `PlayModeAudioOff` as backups. Nor do they take
-the keyboard and mouse on Windows: the hook starts the editor through
-`tools/hooks/unity-background.ps1` with its windows hidden, so the console
+tools/hooks`. It runs only `csharpier check Assets` (seconds; skipped with a
+note when CSharpier is not installed, since CI runs it anyway), plus the Unity
+tests when `RUN_UNITY_TESTS=1` is set for that push.
+
+`sh tools/tests/run-unity-tests.sh` runs the Unity tests. It finds the editor
+named in `ProjectSettings/ProjectVersion.txt` (6000.6.8f1) under the Unity Hub
+folder, or at `UNITY_EDITOR`. It refuses to run while the same project folder
+is open in an editor, and says so rather than closing it; a batch-mode editor
+left on the project by an earlier run is killed. The tests run headless in
+batch mode (`-runTests`, three launches: EditMode and the non-rendering
+PlayMode tests with `-nographics`, `[Category("Rendering")]` PlayMode tests
+without it, offscreen), each with a 10-minute limit. Test runs make no sound:
+`SettingsApplier` holds the listener at zero in any batch-mode run, with
+`MuteDuringTests` and `PlayModeAudioOff` as backups. Nor do they take the
+keyboard and mouse on Windows: the script starts the editor through
+`tools/tests/unity-background.ps1` with its windows hidden, so the console
 window the editor opens does not come to the foreground
-(`PRE_PUSH_FOREGROUND=1` starts it directly, the old way). Never start
+(`UNITY_TESTS_FOREGROUND=1` starts it directly, the old way). Never start
 `Unity.exe` directly on the Windows PC.
 
-The hook prints its phase, the time elapsed and the previous run's duration,
-and the editor logs are `Logs/pre-push-<run>.log` in the checkout being pushed. To
-watch a run from another terminal: `Get-Content <checkout>\Logs\pre-push-PlayMode.log
+The script prints its phase, the time elapsed and the previous run's duration,
+and the editor logs are `Logs/unity-tests-<run>.log` in the checkout. To
+watch a run from another terminal: `Get-Content <checkout>\Logs\unity-tests-PlayMode.log
 -Wait -Tail 20` (PowerShell) or `tail -f`. A run with no log change for 10
 minutes, or still running after 10 minutes, is stopped and fails.
 
@@ -542,22 +567,22 @@ Merges do not deploy: only a `v*` tag releases, and tagging needs the owner.
 
 ### Where threads run them
 
-- **Cloud threads cannot verify.** The cloud container has no Unity editor
-  and its network policy blocks the .NET SDK and NuGet hosts, so neither the
-  Unity tests nor CSharpier run there (checked 2026-11-06). A cloud thread
-  may still write code and docs, but it must say in the pull request that
-  the changes were not run in Unity and must not push without the hook
-  having run somewhere.
-- **Implementation threads run as Remote Control sessions on the owner's
-  Windows PC** (Be_Quiet_PC), in `D:\Dev\descender-game`,
-  where Unity 6000.6.8f1 is installed and the pre-push hook runs fully.
-  Install CSharpier there once (`dotnet tool install --global csharpier
-  --version 1.0.3`) and run `csharpier check Assets` before pushing; CI
-  repeats it. The Python tool checks run in CI (`Tests / Python tools`, with
-  Pillow and numpy installed on the runner), so the Windows PC needs no Python.
-- **Pull request description** includes the hook's summary lines
-  (`pre-push: EditMode passed (N tests).` and `pre-push: PlayMode passed
-  (N tests).`) and the CSharpier result, so the Claude review can check them.
+- **Cloud threads may push and merge.** The cloud container has no Unity
+  editor and its network policy blocks the .NET SDK and NuGet hosts, so
+  neither the Unity tests nor CSharpier run there (checked 2026-11-06); CI
+  runs the format and Python checks on the pull request instead. A cloud
+  thread writes code and docs, says in the pull request that the change was
+  not run in Unity, and merges on green CI and review like any other.
+- **Remote Control sessions on the owner's Windows PC** (Be_Quiet_PC, in
+  `D:\Dev\descender-game`, where Unity 6000.6.8f1 is installed) are for work
+  that needs the editor: running the Unity tests on request, importing or
+  checking a scene, playtest captures. Install CSharpier there once
+  (`dotnet tool install --global csharpier --version 1.0.3`) so the hook's
+  format check runs before a push. The Python tool checks run in CI
+  (`Tests / Python tools`), so the Windows PC needs no Python.
+- **Pull request description** says whether the Unity tests were run for it
+  (with the script's summary lines, `unity-tests: EditMode passed (N tests).`,
+  when they were) and the CSharpier result if it ran locally.
 
 ### Running several threads on one machine
 
@@ -572,11 +597,11 @@ open in the Unity editor. Threads do not work in it directly:
    the PR is merged: `git worktree remove ../descender-task-T-XXXX`.
 2. **The first Unity run in a new worktree imports the whole project**
    (several minutes on the Mac; about a minute on the Windows PC, where the
-   whole hook takes 1m07s cold and 19 seconds warm; a few GB in `Library/`).
+   whole Unity test run took 1m07s cold and 19 seconds warm; a few GB in `Library/`).
    Reuse a worktree for a task's fix rounds rather than recreating it.
 3. **Unity batchmode instances can run concurrently on different project
    folders**, but each is heavy on CPU and memory. Run at most one Unity
-   test run at a time on the machine: take a lock before the hook, for
+   test run at a time on the machine: take a lock before the test script, for
    example `mkdir "$TEMP/descender-unity.lock"` and remove it after, or simply
    push one task at a time. Two instances must never open the same folder.
 4. **Shared files**: two tasks must not both touch the same scene, prefab,
@@ -588,8 +613,7 @@ open in the Unity editor. Threads do not work in it directly:
    first push from a worktree. When the value is an absolute path (as on the
    Windows PC, `D:\Dev\descender-game\tools\hooks`), every worktree runs the
    main checkout's copy of the hook against its own files, so a change to the
-   hook takes effect only once the main checkout has pulled it, and a task
-   branch cannot loosen its own gate.
+   hook takes effect only once the main checkout has pulled it.
 6. **Do not copy `Library/` from another checkout to save the first import.**
    It was tried on the Windows PC: the copied script-to-class mapping was
    wrong until `Library/Bee`, `ScriptAssemblies`, `ArtifactDB`,

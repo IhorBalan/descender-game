@@ -51,7 +51,7 @@ and applies the saved settings. Do not set `AudioListener.volume` in a test.
 ## Running
 
 Editor: `Window > General > Test Runner`, EditMode or PlayMode tab, Run
-All. Command line (what the pre-push hook does):
+All. Command line (what `tools/tests/run-unity-tests.sh` does):
 
 ```
 Unity -batchmode -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile -
@@ -60,16 +60,22 @@ Unity -batchmode -projectPath . -runTests -testPlatform EditMode -testResults re
 Format: `csharpier check Assets` (`.csharpierrc.yaml`), fix with
 `csharpier format Assets`.
 
-### The pre-push hook
+### The Unity test script and the pre-push hook
 
-The tests gate pushes from the developer's machine, not from CI.
-`tools/hooks/pre-push` runs the EditMode then the PlayMode tests with the
+The Unity tests are opt-in: they gate neither pushes nor merges. They take
+about ten minutes and need the editor closed, so the owner runs them from
+time to time, before a release, or when something breaks. A pull request
+merges on green CI and the Claude review. `tools/hooks/pre-push` runs only
+`csharpier check Assets` (skipped with a note when CSharpier is not
+installed), and the Unity tests too when `RUN_UNITY_TESTS=1` is set.
+
+`sh tools/tests/run-unity-tests.sh` runs the EditMode then the PlayMode tests with the
 editor named in `ProjectSettings/ProjectVersion.txt` (found under the
 Unity Hub install folder, or `UNITY_EDITOR`), prints the compile errors or
-the failing tests with the error lines of their log, and refuses the push
+the failing tests with the error lines of their log, and exits non-zero
 when any run fails. The tests run headless in batch mode with `-runTests`,
 never in a visible editor, in three launches that each write
-`Logs/pre-push-<run>.xml` and `Logs/pre-push-<run>.log`:
+`Logs/unity-tests-<run>.xml` and `Logs/unity-tests-<run>.log`:
 
 | Run | Arguments |
 | --- | --- |
@@ -80,21 +86,21 @@ never in a visible editor, in three launches that each write
 Tag a PlayMode fixture or test `[Category("Rendering")]` when it needs a
 graphics device: cameras rendering, RenderTextures, screenshots, shaders.
 Logic, physics, coroutines and scene loading run without one. The third run
-is skipped while nothing is tagged. A run has `PRE_PUSH_TIMEOUT_SECONDS`
-(600) in all and `PRE_PUSH_STALL_SECONDS` (600) without progress; past
+is skipped while nothing is tagged. A run has `UNITY_TESTS_TIMEOUT_SECONDS`
+(600) in all and `UNITY_TESTS_STALL_SECONDS` (600) without progress; past
 either the editor is killed and the end of its log printed. Before the
-first run the hook kills a batch-mode editor left on the project by an
-earlier run; an editor someone opened on it is never closed: the hook says
+first run the script kills a batch-mode editor left on the project by an
+earlier run; an editor someone opened on it is never closed: the script says
 so and stops. The editor is started with `--burst-disable-compilation`: the
 tests do not need Burst, the game has no Burst code, and on Windows with
 Smart App Control every blocked DLL under `Library/BurstCache` raised a
 notification with a sound.
-On Windows the hook starts the editor through
-`tools/hooks/unity-background.ps1`, which asks for hidden windows
+On Windows the script starts the editor through
+`tools/tests/unity-background.ps1`, which asks for hidden windows
 (`SW_HIDE`): even with `-batchmode` the editor opens a console window, which took
 the keyboard and mouse from whatever was in use (a game, for one) until it was
-clicked again. Stopping the hook stops that script and, through a job object,
-the editor. `PRE_PUSH_FOREGROUND=1` starts the editor directly, as on macOS
+clicked again. Stopping the test script stops that one and, through a job object,
+the editor. `UNITY_TESTS_FOREGROUND=1` starts the editor directly, as on macOS
 and Linux. Never start `Unity.exe` directly on the Windows PC.
 
 Test runs are silent: in any batch-mode run `SettingsApplier` holds the
@@ -109,18 +115,16 @@ device; set `Time.captureDeltaTime = Time.fixedDeltaTime` so each frame is
 one physics step whatever the machine's frame rate; wait on a condition
 with a step limit, not on a bare frame count; do not depend on the screen
 resolution.
-Install it once per clone:
+Install the hook once per clone:
 
 ```
 git config core.hooksPath tools/hooks
 ```
 
-The project must not be open in the editor while it runs (the editor holds
-`Temp/UnityLockfile`); then run both Test Runner tabs by hand and push with
-`SKIP_UNITY_TESTS=1 git push`. `git push --no-verify` also skips it. A
-pull request's description says the tests passed locally; the reviewer
-trusts that, so do not skip the hook for a change to C#, a scene, a prefab
-or data.
+The project must not be open in the editor while the script runs (the
+editor holds `Temp/UnityLockfile`); then run both Test Runner tabs by hand
+instead. A pull request's description says whether the Unity tests were run
+for it; when they were not, it says so, and that does not block the merge.
 
 ## Workflows
 
@@ -128,8 +132,8 @@ or data.
 `format`, `dotnet tool install csharpier` then `csharpier check Assets`.
 No Unity runs in CI: the test jobs that used GameCI were removed because
 they need a Unity licence and the account's email and password as
-repository secrets, which this project does not keep. The pre-push hook
-above is the test gate.
+repository secrets, which this project does not keep. The Unity tests
+run on demand through the script above.
 
 `.github/workflows/release.yml` on a `v*` tag: `game-ci/unity-builder@v4`
 for StandaloneLinux64 and StandaloneWindows64, zipped and attached to a
@@ -152,21 +156,21 @@ Personal licence works. A Unity service account cannot activate a licence
 password-free route short of a Pro serial. The Claude review needs
 `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`.
 
-## When CI or the hook is red
+## When CI or the Unity tests are red
 
 - Format: run `csharpier format Assets` and commit.
-- The hook cannot find Unity: install the version in
+- The script cannot find Unity: install the version in
   `ProjectSettings/ProjectVersion.txt` through Unity Hub, or point
   `UNITY_EDITOR` at it.
-- The hook says the project is open: close the editor, or run the Test
-  Runner by hand and push with `SKIP_UNITY_TESTS=1`.
+- The script says the project is open: close the editor, or run the Test
+  Runner by hand.
 - A PlayMode run that never starts its tests, with the log ending at
   `Loaded scene 'Assets/Scenes/Main.unity'`: something set
   `EditorSceneManager.playModeStartScene` over the Test Framework's
   `Assets/InitTestScene<guid>.unity` (`PlayFromMain` guards against this).
   A stopped run leaves that scene, its `.meta` and `Temp/UnityLockfile`
   behind; delete them.
-- Compile error: the log is `Logs/pre-push-EditMode.log`; a `UnityEditor`
+- Compile error: the log is `Logs/unity-tests-EditMode.log`; a `UnityEditor`
   reference outside the Editor asmdef or a missing asmdef reference are
   the usual causes.
 - Release activation error: the secrets above.

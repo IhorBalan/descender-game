@@ -8,7 +8,7 @@ description: Where things live in the Unity project (Assets/Scripts, Assets/Scen
 The Unity project lives at the repository root (`Assets/`, `Packages/`,
 `ProjectSettings/`), Unity 6.3 LTS (`ProjectSettings/ProjectVersion.txt`),
 and is the whole repository apart from `docs/`, `tools/` (the Python
-generators, `tools/unity/` and the pre-push hook) and `.claude/`. The game
+generators, `tools/unity/`, the pre-push hook and `tools/tests/`) and `.claude/`. The game
 was ported from a Godot 4 prototype, which is in history at the tag
 `godot-last`; `RepositoryTests` fails on any Godot file or path coming back.
 Never add a top-level folder whose name differs from a Unity one only by

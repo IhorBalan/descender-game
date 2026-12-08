@@ -23,7 +23,8 @@ prefabs, their small data assets and the placement catalog as Unity YAML), `unit
 (the shared `.meta` writers and sprite slicing), `check_tools.py` (the CI
 guard that every tool imports and names no Godot path), the art and sound
 generators (`gen_*.py`, `menu_textures.py`, `*_sprites/`, `hero_*/`,
-`paradise_art/`, `ai_art/`) and the pre-push hook (`tools/hooks/`). The game
+`paradise_art/`, `ai_art/`), the pre-push hook (`tools/hooks/`) and the
+Unity test runner (`tools/tests/`). The game
 was ported from a Godot 4 prototype; that project is in history at the tag
 `godot-last` (`git show godot-last:<path>`) and nothing in the tree reads
 from it (`RepositoryTests` keeps it so). Rules:
@@ -183,11 +184,13 @@ particles or streaming. Skill: `csharp-style`, `performance-2d`.
 - PlayMode (`Assets/Tests/PlayMode/`): a floor made in code, the hero and
   an imp stepped through `FixedUpdate`; few and broad. Tests reset statics
   in `[SetUp]` and never depend on order.
-- Both run on a developer machine from the pre-push hook
-  (`tools/hooks/pre-push`, installed with `git config core.hooksPath
-  tools/hooks`), which needs the editor named in
-  `ProjectSettings/ProjectVersion.txt`. CI runs only `csharpier check
-  Assets` and the Claude review (`REVIEW.md`); it has no Unity licence.
+- Both run on demand on a developer machine
+  (`sh tools/tests/run-unity-tests.sh`, or the editor's Test Runner), which
+  needs the editor named in `ProjectSettings/ProjectVersion.txt`. They are
+  not a merge gate: the owner runs them from time to time or when something
+  breaks. The pre-push hook (`tools/hooks/pre-push`) runs only `csharpier
+  check Assets`. CI runs the format check, the Python tool checks and the
+  Claude review (`REVIEW.md`); it has no Unity licence.
 - A change that was not run in Unity says so in its pull request.
 
 Skill: `unity-testing-and-ci`. Delivery rules for agents: `CLAUDE.md`.
