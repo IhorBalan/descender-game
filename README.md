@@ -20,14 +20,21 @@ tag `godot-last` and nothing here reads from it.
    `ProjectSettings/ProjectVersion.txt` (6000.6.8f1).
 2. Open the repository root as a project and press **Play**.
 
-`Descender > Play from Main scene` (ticked by default) makes Play load
-`Assets/Scenes/Main.unity`, the scene with the game systems, whatever
-scene is open, so a fresh checkout's empty scene does not show a bare blue
-screen. Main boots to the title menu; New Game enters the world. Untick the
-menu item to play exactly the scene that is open, or use `Descender > Play
-from here` (Alt+P) to drop the hero at the centre of the Scene view in a
-region or zone scene, with every ability unlocked; `Play from here (no
-abilities)` drops him bare.
+Play starts in the scene that is open (`Descender > Play starts in the open
+scene`, ticked by default):
+
+- a region or Paradise zone scene loads the game's systems (`Main.unity`, or
+  `ParadiseMain.unity` for the new Paradise) and drops the hero at the
+  centre of the Scene view with every ability unlocked, in a throwaway game
+  whose saves stay out of your slots;
+- `Main.unity`, `ParadiseMain.unity` or an untitled scene boots to the
+  title menu; New Game enters the world;
+- any other scene, such as the sandbox labs, plays as it is.
+
+Untick the menu item to play exactly the scene that is open, whatever it
+is. `Descender > Play from here` (Alt+P) does the same drop from any scene;
+`Play from here (no abilities)` drops him bare. A build always boots to the
+title.
 
 The game renders at **320 x 180** and scales up by whole numbers (a Pixel
 Perfect Camera), so the window is 1280 x 720 by default and full screen
