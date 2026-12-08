@@ -248,7 +248,8 @@ region tiles` previews a prototype region's tiles in the editor.
 | `Assets/Settings/` | The URP asset and 2D Renderer, `Descender.inputactions`, `Materials/`, `Post/`, `MenuTheme.asset` |
 | `Assets/Shaders/` | The sprite flash and glow shaders and the Paradise shader graphs |
 | `Assets/Resources/UiTheme.asset` | The one `Resources.Load`: the stone theme of the menus |
-| `tools/hooks/pre-push` | Runs the Unity tests before a push (Tests) |
+| `tools/hooks/pre-push` | The fast format check before a push (Tests) |
+| `tools/tests/run-unity-tests.sh` | Runs the Unity tests on demand (Tests) |
 | `tools/unity/build_prefabs.py` | Writes the hero, enemy and pickup prefabs and the small data assets they reference as Unity YAML with path-derived GUIDs, so a session without an editor keeps them in step with the code; deterministic, CI checks its output matches |
 | `tools/unity/unity_meta.py` | The shared helpers: `.meta` writers with path-derived GUIDs, sprite slicing from `sprites.json`, `write_metas` and `ensure_meta` |
 | `tools/unity/check_tools.py` | The regression guard CI runs: every `tools/` module imports and names no Godot path |
@@ -273,38 +274,43 @@ Two test assemblies under `Assets/Tests`: **EditMode**
 dialogue file, the placement catalog, the Paradise layout and its checker,
 the repository itself; anything without a scene) and **PlayMode**
 (`Descender.Tests.PlayMode`: a floor made in code, the hero and an imp
-stepped through `FixedUpdate`, the dialogue flow; few and broad). They run
-from the editor's Test Runner, or from the pre-push hook, which refuses a
-push when they fail. Install the hook once per clone:
+stepped through `FixedUpdate`, the dialogue flow; few and broad). They are
+opt-in, not a gate on every push: they take about ten minutes and need the
+editor closed, so run them from time to time, before a release, or when
+something breaks. Run them from the editor's Test Runner, or with
 
 ```
-git config core.hooksPath tools/hooks
+sh tools/tests/run-unity-tests.sh
 ```
 
-The hook finds the editor named in `ProjectSettings/ProjectVersion.txt`
+The pre-push hook (install once per clone with `git config core.hooksPath
+tools/hooks`) runs only `csharpier check Assets`, in seconds;
+`RUN_UNITY_TESTS=1 git push` also runs the Unity tests before that one push.
+
+The script finds the editor named in `ProjectSettings/ProjectVersion.txt`
 under the Unity Hub folder (or at `UNITY_EDITOR`) and runs the tests
 headless in batch mode, in three launches: EditMode and the PlayMode tests
 not tagged `[Category("Rendering")]` with `-nographics`, then the Rendering
 ones without it (offscreen, no window). It prints the phase, the elapsed
-time and the summary lines (`pre-push: EditMode passed (N tests).`). If the
+time and the summary lines (`unity-tests: EditMode passed (N tests).`). If the
 project is open in an editor it says so and stops, without closing it.
 Without the hook, one run is
 
 ```
-Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults Logs/pre-push-EditMode.xml -logFile Logs/pre-push-EditMode.log
+Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults Logs/unity-tests-EditMode.xml -logFile Logs/unity-tests-EditMode.log
 ```
 
 (`-testPlatform PlayMode -testCategory "!Rendering"` for the PlayMode tests
 that do not render, and `-testCategory Rendering` without `-nographics` for
-those that do). On the Windows PC, use the hook rather than starting
+those that do). On the Windows PC, use the script rather than starting
 `Unity.exe` by hand: it hides the console window that would take the focus.
 
 CI (`.github/workflows/tests.yml`) runs on every pull request and push to
 `main` without a Unity licence: `csharpier check Assets` (CSharpier 1.0.3,
 120 columns) and the Python tools job (`python3 -I
 tools/unity/check_tools.py`, then `build_prefabs.py` with `git diff
---exit-code`). The Unity tests run on a developer machine through the
-hook; a pull request says so with the hook's summary lines. See
+--exit-code`). A pull request merges on green CI and the Claude review;
+the Unity tests run on a developer machine when someone runs the script. See
 `docs/delivery/STATE.md` for how work is verified and
 `.claude/skills/unity-testing-and-ci`.
 

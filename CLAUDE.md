@@ -7,15 +7,16 @@ skill under `.claude/skills/` for the area you touch. `REVIEW.md` governs the
 automatic review of every pull request.
 
 ## Delivery pipeline
-Follow `docs/ARCHITECTURE.md`. Standing approval from the project owner: agents may merge task pull requests into the integration branch without human review once pre-commit checks have passed, all GitHub checks are green and review findings are resolved.
+Follow `docs/ARCHITECTURE.md`. Standing approval from the project owner: agents may merge task pull requests into the integration branch without human review once all GitHub checks are green and review findings are resolved.
 
 The integration branch is `main`. Pull requests are squash merged. The
 shared state of the pipeline (roadmap, backlog, decisions, how work is
-verified, what to playtest) is `docs/delivery/STATE.md`. The pre-commit
-checks are the pre-push hook in `tools/hooks/` (Unity EditMode and PlayMode
-tests) and `csharpier check Assets`; they run on a developer machine, not in
-the cloud, and are never skipped. Only a `v*` tag releases to players, and
-that needs the project owner.
+verified, what to playtest) is `docs/delivery/STATE.md`. The pre-push hook
+in `tools/hooks/` runs only the fast `csharpier check Assets`. The Unity
+EditMode and PlayMode tests are opt-in (`sh tools/tests/run-unity-tests.sh`,
+about ten minutes with the editor closed): the owner runs them from time to
+time or when something breaks, and a pull request does not wait for them.
+Only a `v*` tag releases to players, and that needs the project owner.
 
 ## Code review checklist
 

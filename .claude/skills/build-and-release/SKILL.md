@@ -62,7 +62,7 @@ in `Activate` is missing them.
 
 ## Checklist before a tag
 
-- `main` green (format, EditMode, PlayMode).
+- `main` green in CI, and `sh tools/tests/run-unity-tests.sh` passes on `main` (the Unity tests are opt-in, so run them before every tag).
 - `ProjectSettings/ProjectVersion.txt` matches the editor version GameCI
   will pull (it reads this file; a `6000.3.x` version has a GameCI image).
 - Every region scene in Build Profiles.

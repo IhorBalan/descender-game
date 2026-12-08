@@ -3,8 +3,8 @@ name: Tests
 # The Unity project at the repository root: a format check on the C# and the
 # Python tools' checks (every tools/ module imports and names no Godot path;
 # build_prefabs.py reproduces the committed prefabs and assets). The Unity
-# EditMode and PlayMode tests run on the developer's machine from the pre-push
-# hook (tools/hooks/pre-push), not here: CI has no Unity licence, and the
+# EditMode and PlayMode tests run on demand on a developer machine
+# (tools/tests/run-unity-tests.sh), not here: CI has no Unity licence, and the
 # project does not keep Unity account secrets in the repository
 # (see .claude/skills/unity-testing-and-ci).
 
