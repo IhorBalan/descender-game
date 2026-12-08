@@ -195,8 +195,8 @@ Skill: `unity-testing-and-ci`. Delivery rules for agents: `CLAUDE.md`.
 ## Editor tooling
 
 Everything under `Descender >` in the menu bar: project bootstrap, main
-scene setup, UI theme, placement catalog, the importers, "Play from Main
-scene", "Play from here", region tile preview, and the Paradise greybox
+scene setup, UI theme, placement catalog, the importers, "Play starts in
+the open scene", "Play from here", region tile preview, and the Paradise greybox
 and art builders. Tools are idempotent and never overwrite a hand-edited
 asset. Skill: `editor-tooling`.
 

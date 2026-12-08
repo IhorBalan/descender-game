@@ -7,7 +7,8 @@ namespace Descender.Game
     /// world point in EditorPrefs and enters play mode on Main.unity; GameFlow takes
     /// it on start and drops the hero there in a throwaway game instead of showing
     /// the title, with saves kept out of the player's own slots. Only in the editor:
-    /// a build always boots to the title.
+    /// a build always boots to the title. Play with a region or zone scene open leaves the
+    /// centre of the Scene view the same way (PlayFromMain).
     /// </summary>
     public static class DevStart
     {
