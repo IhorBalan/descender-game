@@ -238,15 +238,19 @@ def sprite_spec() -> dict:
 
 
 def strip_sprites(character: str, anim_name: str, anim: dict, info: dict, size: tuple[int, int]):
-    frame_w, frame_h = (int(v) for v in info["frame_size"])
-    origin_x, origin_y = (int(v) for v in info["origin"])
+    """A strip's frames, left to right and then row under row. An animation may name its own
+    `frame_size` and `origin` (a tight box around its frames) and `columns` (a long strip
+    wrapped so the texture stays inside Unity's size limit)."""
+    frame_w, frame_h = (int(v) for v in anim.get("frame_size", info["frame_size"]))
+    origin_x, origin_y = (int(v) for v in anim.get("origin", info["origin"]))
     pivot = (origin_x / frame_w, 1.0 - origin_y / frame_h)
     frames = int(anim["frames"])
-    y = size[1] - frame_h
-    return [
-        (f"{character}_{anim_name}_{i}", i * frame_w, y, frame_w, frame_h, pivot)
-        for i in range(frames)
-    ]
+    columns = int(anim.get("columns", frames))
+    result = []
+    for i in range(frames):
+        row, column = divmod(i, columns)
+        result.append((f"{character}_{anim_name}_{i}", column * frame_w, size[1] - (row + 1) * frame_h, frame_w, frame_h, pivot))
+    return result
 
 
 def grid_sprites(stem: str, size: tuple[int, int], cell: int):
@@ -277,7 +281,16 @@ def texture_meta_for(path: str) -> str:
         for anim_name, anim in spec.get("animations", {}).items():
             if anim["file"] == name:
                 # A character drawn finer than the level pixel names its own (the hero: 32).
-                return texture_meta(guid, ppu=int(spec.get("ppu", PPU_LEVEL)), point_filter=True, sprites=strip_sprites(character, anim_name, anim, spec, size))
+                # A painted character ("filter": "bilinear", the hero) is drawn above the screen's
+                # pixel and is smoothed and mipmapped rather than point sampled.
+                painted = spec.get("filter") == "bilinear"
+                return texture_meta(
+                    guid,
+                    ppu=int(spec.get("ppu", PPU_LEVEL)),
+                    point_filter=not painted,
+                    mipmaps=painted,
+                    sprites=strip_sprites(character, anim_name, anim, spec, size),
+                )
         if name in STANDALONE_FRAMES:
             frames = STANDALONE_FRAMES[name]
             frame_w = size[0] // frames

@@ -67,7 +67,9 @@ namespace Descender.EditorTools.Setup
             pixelPerfect.refResolutionX = 320;
             pixelPerfect.refResolutionY = 180;
             pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;
-            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            // Drawn at the window's resolution, not upscaled from 320 x 180, so the hero's
+            // painted strips (192 px a tile) keep their detail; sprites still snap to the grid.
+            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.PixelSnapping;
             var gameCamera = Ensure<GameCamera>(cameraObject);
 
             var systems = FindRoot(scene, "Systems") ?? new GameObject("Systems");

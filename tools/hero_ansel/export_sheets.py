@@ -11,14 +11,14 @@ but not on a grid. For each sheet:
   smaller piece (the dropped sword, a sparkle) goes with the figure nearest it;
 - every sheet is drawn at its own size, so each is scaled by its sword: the blade is the
   same length in every frame, and the idle sheet's figure, hair to soles, is TALL pixels;
-- each frame is shrunk onto a FRAME_W x FRAME_H canvas with his soles on row FOOT and the
+- each frame is scaled onto a FRAME_W x FRAME_H work canvas with his soles on row FOOT and the
   middle of his body on the centre column (the death strip keeps his front foot still
   while he falls back, and the airborne frames keep his body at the standing height), and
   is checked to lie inside the canvas, the sword's tip included.
 
-The strips the player script plays are then made from those frames (STRIPS), the hero
-entry in sprites.json is rewritten and the strips' .meta files are written again (same
-GUIDs, point filter, no compression). Run tools/unity/build_prefabs.py after it so
+The strips the player script plays are then made from those frames (STRIPS), each cut to
+the box its frames fit in, the hero entry in sprites.json is rewritten and the strips'
+.meta files are written again (same GUIDs, bilinear with mipmaps, no compression). Run tools/unity/build_prefabs.py after it so
 Player.prefab holds the new frames.
 
     python3 tools/hero_ansel/export_sheets.py
@@ -46,14 +46,18 @@ import unity_meta  # noqa: E402
 SPRITES = os.path.join(unity_meta.ASSETS, "Art", "Sprites")
 SHEETS = os.path.join(HERE, "sheets")
 
-PPU = 32  # the Tiles V2 pixel, as the knight before him: one tile is 32 of his pixels
-TALL = 80  # px from the top of his hair to his soles standing: 2.5 tiles
-FRAME_W, FRAME_H = 192, 144  # room for the raised sword and for him lying down
-FOOT = 140  # the row his soles stand on
-OUTLINE = (22, 14, 20, 255)
+# He stands 2.5 tiles tall, as the knight before him did, drawn at 480 px: finer than the
+# sheets' own painted pixel (about 290 of them hair to soles) and than a 4K screen shows
+# him, so nothing the owner drew is lost, at a texture size the game can afford.
+PPU = 192  # his pixels a tile
+TALL = 480  # px from the top of his hair to his soles standing: 2.5 tiles
+FRAME_W, FRAME_H = 1152, 864  # the work canvas: room for the raised sword and for him lying down
+FOOT = 840  # the row his soles stand on
+PAD = 6  # px kept clear around a strip's frames when its box is cut
+MAX_TEXTURE = 4096  # Unity's import limit (maxTextureSize): longer strips wrap into rows
 KEY = 90  # a pixel whose red and blue both stand this far above its green is ground
 WORK = 4  # the figures are found on the sheet taken every WORK pixels
-DEATH_FOOT = 24  # px right of the centre where his front foot stays while he dies
+DEATH_FOOT = 144  # px right of the centre where his front foot stays while he dies
 
 # Frames per sheet, and the frames whose sword lies flat enough to measure.
 SHEET_FRAMES = {
@@ -217,18 +221,6 @@ def front_foot(img: np.ndarray) -> int:
     return int(np.nonzero(body.any(0))[0].max())
 
 
-def outline(frame: np.ndarray) -> np.ndarray:
-    solid = frame[..., 3] > 0
-    edge = np.zeros_like(solid)
-    edge[1:] |= solid[:-1]
-    edge[:-1] |= solid[1:]
-    edge[:, 1:] |= solid[:, :-1]
-    edge[:, :-1] |= solid[:, 1:]
-    out = frame.copy()
-    out[edge & ~solid] = OUTLINE
-    return out
-
-
 def place(img: np.ndarray, name: str, index: int, stand_centre_row: float) -> np.ndarray:
     """A shrunk frame on the canvas, his soles (or body) where every other frame has them."""
     h, w = img.shape[:2]
@@ -245,7 +237,7 @@ def place(img: np.ndarray, name: str, index: int, stand_centre_row: float) -> np
     assert 1 <= top and top + h <= FOOT, f"{name} {index}: {h} px tall at {top}, off the canvas"
     canvas = np.zeros((FRAME_H, FRAME_W, 4), np.uint8)
     canvas[top : top + h, left : left + w] = img
-    return outline(canvas)
+    return canvas
 
 
 def build() -> dict[tuple[str, int], np.ndarray]:
@@ -264,12 +256,34 @@ def build() -> dict[tuple[str, int], np.ndarray]:
     return placed
 
 
-def strip(frames: list[np.ndarray]) -> Image.Image:
-    return Image.fromarray(np.concatenate(frames, 1))
+def strip(frames: list[np.ndarray]) -> tuple[Image.Image, dict]:
+    """A strip's frames cut to the box all of them fit in (PAD clear around it), left to
+    right, wrapped into rows when the strip would be wider than MAX_TEXTURE; and the
+    sprites.json fields that slice it (frame size, origin, columns)."""
+    solid = np.any([f[..., 3] > 0 for f in frames], 0)
+    ys, xs = np.nonzero(solid)
+    # The box is symmetric about the centre column so the pivot stays mid-frame.
+    half = max(FRAME_W // 2 - xs.min(), xs.max() + 1 - FRAME_W // 2) + PAD
+    x0, x1 = FRAME_W // 2 - half, FRAME_W // 2 + half
+    y0, y1 = max(0, ys.min() - PAD), FOOT + PAD
+    assert x0 >= 0 and x1 <= FRAME_W, "a frame reaches the work canvas's edge"
+    cut = [f[y0:y1, x0:x1] for f in frames]
+    w, h = x1 - x0, y1 - y0
+    columns = min(len(cut), MAX_TEXTURE // w)
+    rows = -(-len(cut) // columns)
+    assert rows * h <= MAX_TEXTURE, "a strip does not fit in one texture"
+    sheet = np.zeros((rows * h, columns * w, 4), np.uint8)
+    for i, frame in enumerate(cut):
+        row, column = divmod(i, columns)
+        sheet[row * h : (row + 1) * h, column * w : (column + 1) * w] = frame
+    fields = {"frame_size": [int(w), int(h)], "origin": [int(half), int(FOOT - y0)]}
+    if rows > 1:
+        fields["columns"] = columns
+    return Image.fromarray(sheet), fields
 
 
 def preview(placed: dict[tuple[str, int], np.ndarray], path: str) -> None:
-    """Every frame on a grey ground at 3x, a sheet a row, the ground line and centre marked."""
+    """Every frame on a grey ground at half size, a sheet a row, the ground line and centre marked."""
     rows = []
     for name, (count, _) in SHEET_FRAMES.items():
         row = np.full((FRAME_H, FRAME_W * 6, 4), (70, 74, 84, 255), np.uint8)
@@ -283,7 +297,7 @@ def preview(placed: dict[tuple[str, int], np.ndarray], path: str) -> None:
             cell[:, 0] = (30, 30, 30, 255)
         rows.append(row)
     sheet = Image.fromarray(np.concatenate(rows, 0))
-    sheet.resize((sheet.width * 3, sheet.height * 3), Image.NEAREST).save(path)
+    sheet.resize((sheet.width // 2, sheet.height // 2), Image.BOX).save(path)
 
 
 def main() -> None:
@@ -302,12 +316,14 @@ def main() -> None:
         "origin": [FRAME_W // 2, FOOT],
         "anchor": "feet",
         "ppu": PPU,
+        "filter": "bilinear",
         "animations": {},
     }
     for name, (frames, fps, loop) in STRIPS.items():
         file_name = f"hero_{name}.png"
-        strip([placed[f] for f in frames]).save(os.path.join(out_dir, file_name))
-        entry["animations"][name] = {"file": file_name, "frames": len(frames), "fps": fps, "loop": loop}
+        image, fields = strip([placed[f] for f in frames])
+        image.save(os.path.join(out_dir, file_name), optimize=True)
+        entry["animations"][name] = {"file": file_name, "frames": len(frames), "fps": fps, "loop": loop, **fields}
     spec_path = os.path.join(out_root, "sprites.json")
     source = spec_path if os.path.exists(spec_path) else os.path.join(SPRITES, "sprites.json")
     with open(source, encoding="utf-8") as handle:
@@ -323,7 +339,7 @@ def main() -> None:
             os.remove(path + ".meta")
         unity_meta.ensure_meta(path)
     unity_meta.ensure_meta(spec_path)
-    print(f"hero: {len(STRIPS)} strips of {FRAME_W}x{FRAME_H} frames at {PPU} px a unit from {len(SHEET_FRAMES)} sheets")
+    print(f"hero: {len(STRIPS)} strips, {TALL} px tall at {PPU} px a unit, from {len(SHEET_FRAMES)} sheets")
 
 
 if __name__ == "__main__":
