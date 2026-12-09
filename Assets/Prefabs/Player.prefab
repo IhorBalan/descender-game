@@ -142,23 +142,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   strips:
   - name: idle
-    fps: 8.0
+    fps: 6.0
     loop: 1
     frames:
     - {fileID: 1174600183966540252, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
     - {fileID: 1058168067886963129, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
     - {fileID: 331743782220057543, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
     - {fileID: 1083099472812612743, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 2667461178577044715, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 884486761802159073, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 1108987721569611751, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 665398231730980597, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 1138656875096312257, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 941186872215337180, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 1153966639285564900, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
-    - {fileID: 3165438668769859425, guid: a8adb433d1d15dc3acc833eb898fdbfb, type: 3}
   - name: run
-    fps: 12.0
+    fps: 10.0
     loop: 1
     frames:
     - {fileID: 351525234154100918, guid: 3241c020dc7353bba3b491d4af44aa3a, type: 3}
@@ -167,8 +159,6 @@ MonoBehaviour:
     - {fileID: 277662735666098764, guid: 3241c020dc7353bba3b491d4af44aa3a, type: 3}
     - {fileID: 4113492199650037846, guid: 3241c020dc7353bba3b491d4af44aa3a, type: 3}
     - {fileID: 4368455490914873493, guid: 3241c020dc7353bba3b491d4af44aa3a, type: 3}
-    - {fileID: 3288082137505446869, guid: 3241c020dc7353bba3b491d4af44aa3a, type: 3}
-    - {fileID: 1272230044751623913, guid: 3241c020dc7353bba3b491d4af44aa3a, type: 3}
   - name: skid
     fps: 1.0
     loop: 0
@@ -206,7 +196,7 @@ MonoBehaviour:
     - {fileID: 750224285823916982, guid: 8754f2554bc55ae390e0cf4e9b7847a7, type: 3}
     - {fileID: 3481602842172253430, guid: 8754f2554bc55ae390e0cf4e9b7847a7, type: 3}
   - name: glide
-    fps: 8.0
+    fps: 4.0
     loop: 1
     frames:
     - {fileID: 2581155498835035439, guid: 34d0b9adbf175792ad00f34bf8d424a7, type: 3}
@@ -220,7 +210,7 @@ MonoBehaviour:
     - {fileID: 4092592376188542249, guid: 0cd1a55e8df05ed98e08ff8240148b40, type: 3}
     - {fileID: 2657130235570435461, guid: 0cd1a55e8df05ed98e08ff8240148b40, type: 3}
   - name: attack
-    fps: 21.0
+    fps: 18.0
     loop: 0
     frames:
     - {fileID: 2431183878136921762, guid: 6f873d8d8b2b57c8bfd386a743fa6ec3, type: 3}
@@ -228,7 +218,6 @@ MonoBehaviour:
     - {fileID: 1913628495059312388, guid: 6f873d8d8b2b57c8bfd386a743fa6ec3, type: 3}
     - {fileID: 2151004634930625159, guid: 6f873d8d8b2b57c8bfd386a743fa6ec3, type: 3}
     - {fileID: 1376784622422927900, guid: 6f873d8d8b2b57c8bfd386a743fa6ec3, type: 3}
-    - {fileID: 15115904473280951, guid: 6f873d8d8b2b57c8bfd386a743fa6ec3, type: 3}
   - name: cast
     fps: 14.0
     loop: 0
@@ -249,8 +238,8 @@ MonoBehaviour:
     - {fileID: 2379482461991260148, guid: 216b83059f3d5d3f8b9eeaa092d87a4b, type: 3}
     - {fileID: 3063147531189288257, guid: 216b83059f3d5d3f8b9eeaa092d87a4b, type: 3}
   - name: heal
-    fps: 8.0
-    loop: 1
+    fps: 6.0
+    loop: 0
     frames:
     - {fileID: 2022206300277467581, guid: 18fb5c66977f523eabc98550d84dedd3, type: 3}
     - {fileID: 2931734662061280222, guid: 18fb5c66977f523eabc98550d84dedd3, type: 3}
@@ -265,6 +254,7 @@ MonoBehaviour:
     - {fileID: 1643514312007971090, guid: 5b93a69dc6e0527ca3c667998cff4127, type: 3}
     - {fileID: 347659004730887202, guid: 5b93a69dc6e0527ca3c667998cff4127, type: 3}
     - {fileID: 724837548867942831, guid: 5b93a69dc6e0527ca3c667998cff4127, type: 3}
+    - {fileID: 2298776182024875646, guid: 5b93a69dc6e0527ca3c667998cff4127, type: 3}
   startAnimation: idle
 --- !u!114 &330757043252729879
 MonoBehaviour:

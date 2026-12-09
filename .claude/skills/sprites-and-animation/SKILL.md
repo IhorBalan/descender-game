@@ -27,10 +27,12 @@ file, fps, loop). `unity_meta.py` slices them as `Sprite Mode:
 Multiple` with sprites named `<file>_<index>`, pivot bottom-centre for
 characters (feet on the ground; Godot used `offset` for the same). An entry
 may name its own `ppu` when the character is drawn finer than the level
-pixel: the hero, the crowned knight exported by `tools/hero_knight/export.py`
-from the owner's frames in `tools/hero_knight/source/`, is 96 x 96 frames at
-32 (the Tiles V2 pixel), about 2.5 tiles tall. Until his other moves are
-drawn, every other strip holds his first standing frame. Props
+pixel: the hero, Ansel, exported by `tools/hero_ansel/export_sheets.py` from the
+owner's painted sheets in `tools/hero_ansel/sheets/` (magenta keyed out, frames found
+by shape, scaled by the sword's length, soles on one row), is 192 x 144 frames at
+32 (the Tiles V2 pixel), about 2.5 tiles tall with room for the raised sword. Moves
+with no sheet yet (skid, dash, wall, glide, double jump, cast, slam) borrow the
+nearest painted pose; its `STRIPS` table says which. Props
 pivot top-left (Godot `centered = false`). UI pivots centre.
 
 ## Strips and the SpriteAnimator

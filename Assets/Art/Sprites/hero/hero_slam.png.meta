@@ -96,10 +96,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -117,12 +117,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 96
+        x: 192
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

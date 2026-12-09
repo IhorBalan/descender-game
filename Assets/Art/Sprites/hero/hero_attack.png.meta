@@ -17,9 +17,6 @@ TextureImporter:
   - first:
       213: 1376784622422927900
     second: hero_attack_4
-  - first:
-      213: 15115904473280951
-    second: hero_attack_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -108,10 +105,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -129,12 +126,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 96
+        x: 192
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -152,12 +149,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 192
+        x: 384
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -175,12 +172,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 288
+        x: 576
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -198,12 +195,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 384
+        x: 768
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,29 +209,6 @@ TextureImporter:
       bones: []
       spriteID: 67bd21f5e06b5895bbb6511a537c24b1
       internalID: 1376784622422927900
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hero_attack_5
-      originalName: 
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 0
-        width: 96
-        height: 96
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 87da32186ded580fa440d169f6986b18
-      internalID: 15115904473280951
       vertices: []
       indices: 
       edges: []
@@ -256,7 +230,6 @@ TextureImporter:
       hero_attack_2: 1913628495059312388
       hero_attack_3: 2151004634930625159
       hero_attack_4: 1376784622422927900
-      hero_attack_5: 15115904473280951
     spriteCustomMetadata:
       entries: []
   mipmapLimitGroupName: 
