@@ -17,6 +17,9 @@ TextureImporter:
   - first:
       213: 724837548867942831
     second: hero_death_4
+  - first:
+      213: 2298776182024875646
+    second: hero_death_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -105,10 +108,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -126,12 +129,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 96
+        x: 192
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -149,12 +152,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 192
+        x: 384
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -172,12 +175,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 288
+        x: 576
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,12 +198,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 384
+        x: 768
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -209,6 +212,29 @@ TextureImporter:
       bones: []
       spriteID: 64cc11ff6bc4517680b937514333018c
       internalID: 724837548867942831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_death_5
+      originalName: 
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0277778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a6000eae3af541298a477f8f10051bf
+      internalID: 2298776182024875646
       vertices: []
       indices: 
       edges: []
@@ -230,6 +256,7 @@ TextureImporter:
       hero_death_2: 1643514312007971090
       hero_death_3: 347659004730887202
       hero_death_4: 724837548867942831
+      hero_death_5: 2298776182024875646
     spriteCustomMetadata:
       entries: []
   mipmapLimitGroupName: 

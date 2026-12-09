@@ -20,12 +20,6 @@ TextureImporter:
   - first:
       213: 4368455490914873493
     second: hero_run_5
-  - first:
-      213: 3288082137505446869
-    second: hero_run_6
-  - first:
-      213: 1272230044751623913
-    second: hero_run_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -114,10 +108,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -135,12 +129,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 96
+        x: 192
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -158,12 +152,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 192
+        x: 384
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +175,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 288
+        x: 576
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -204,12 +198,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 384
+        x: 768
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -227,12 +221,12 @@ TextureImporter:
       originalName: 
       rect:
         serializedVersion: 2
-        x: 480
+        x: 960
         y: 0
-        width: 96
-        height: 96
+        width: 192
+        height: 144
       alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
+      pivot: {x: 0.5, y: 0.0277778}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -241,52 +235,6 @@ TextureImporter:
       bones: []
       spriteID: 755eeea1918d5c2ead46db1f6770b5b2
       internalID: 4368455490914873493
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hero_run_6
-      originalName: 
-      rect:
-        serializedVersion: 2
-        x: 576
-        y: 0
-        width: 96
-        height: 96
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 18d923324caa505aa43e19f8ae4ceaa7
-      internalID: 3288082137505446869
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: hero_run_7
-      originalName: 
-      rect:
-        serializedVersion: 2
-        x: 672
-        y: 0
-        width: 96
-        height: 96
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0416667}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 324baa8c73df5c458304d09970f29b3e
-      internalID: 1272230044751623913
       vertices: []
       indices: 
       edges: []
@@ -309,8 +257,6 @@ TextureImporter:
       hero_run_3: 277662735666098764
       hero_run_4: 4113492199650037846
       hero_run_5: 4368455490914873493
-      hero_run_6: 3288082137505446869
-      hero_run_7: 1272230044751623913
     spriteCustomMetadata:
       entries: []
   mipmapLimitGroupName: 

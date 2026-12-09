@@ -1,26 +1,26 @@
 {
   "hero": {
     "frame_size": [
-      96,
-      96
+      192,
+      144
     ],
     "origin": [
-      48,
-      92
+      96,
+      140
     ],
     "anchor": "feet",
     "ppu": 32,
     "animations": {
       "idle": {
         "file": "hero_idle.png",
-        "frames": 12,
-        "fps": 8,
+        "frames": 4,
+        "fps": 6,
         "loop": true
       },
       "run": {
         "file": "hero_run.png",
-        "frames": 8,
-        "fps": 12,
+        "frames": 6,
+        "fps": 10,
         "loop": true
       },
       "skid": {
@@ -62,7 +62,7 @@
       "glide": {
         "file": "hero_glide.png",
         "frames": 2,
-        "fps": 8,
+        "fps": 4,
         "loop": true
       },
       "double_jump": {
@@ -73,8 +73,8 @@
       },
       "attack": {
         "file": "hero_attack.png",
-        "frames": 6,
-        "fps": 21,
+        "frames": 5,
+        "fps": 18,
         "loop": false
       },
       "cast": {
@@ -98,12 +98,12 @@
       "heal": {
         "file": "hero_heal.png",
         "frames": 4,
-        "fps": 8,
-        "loop": true
+        "fps": 6,
+        "loop": false
       },
       "death": {
         "file": "hero_death.png",
-        "frames": 5,
+        "frames": 6,
         "fps": 8,
         "loop": false
       }

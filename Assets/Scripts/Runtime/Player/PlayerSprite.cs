@@ -122,7 +122,8 @@ namespace Descender.Player
                     sprite.PlayOnce("hurt");
                     break;
                 case PlayerState.Heal:
-                    sprite.Play("heal");
+                    // He kneels, the light gathers in his hand and he stands: once per heal.
+                    sprite.PlayOnce("heal");
                     sprite.Color = TintHeal;
                     break;
                 case PlayerState.Cast:
