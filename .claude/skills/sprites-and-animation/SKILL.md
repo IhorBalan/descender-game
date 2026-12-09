@@ -29,8 +29,10 @@ characters (feet on the ground; Godot used `offset` for the same). An entry
 may name its own `ppu` when the character is drawn finer than the level
 pixel: the hero, Ansel, exported by `tools/hero_ansel/export_sheets.py` from the
 owner's painted sheets in `tools/hero_ansel/sheets/` (magenta keyed out, frames found
-by shape, scaled by the sword's length, soles on one row), is 192 x 144 frames at
-32 (the Tiles V2 pixel), about 2.5 tiles tall with room for the raised sword. Moves
+by shape, scaled by the sword's length, soles on one row), is drawn 480 px tall at
+192 px a tile (2.5 tiles), finer than the screen shows him, so his strips are
+smoothed and mipmapped (`"filter": "bilinear"` in his entry) rather than point
+sampled; each strip names its own tight `frame_size` and `origin`. Moves
 with no sheet yet (skid, dash, wall, glide, double jump, cast, slam) borrow the
 nearest painted pose; its `STRIPS` table says which. Props
 pivot top-left (Godot `centered = false`). UI pivots centre.

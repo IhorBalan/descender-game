@@ -75,9 +75,11 @@ nothing, so open sky costs no more. Zone 2's canopy runs over the layout's
 `Culling Mask` everything, `Post Processing` on) with:
 
 - `Pixel Perfect Camera` (URP): `Assets Pixels Per Unit 16`, `Reference
-  Resolution 320 x 180`, `Crop Frame: None`, `Grid Snapping: Pixel
-  Snapping`, `Upscale Render Texture` on, `Stretch Fill` off. The game
-  scales by integers to the window; the `scale` setting picks the window
+  Resolution 320 x 180`, `Crop Frame: Windowbox`, `Grid Snapping: Pixel
+  Snapping` (not `Upscale Render Texture`: the frame is drawn at the
+  window's own resolution, so the hero's painted strips at 192 px a tile
+  show their detail while sprites still sit on the 16 px grid), `Stretch
+  Fill` off. The game scales by integers to the window; the `scale` setting picks the window
   size (`SettingsData.WindowSizeFor`).
 - `GameCamera` (ours), after the side-scroller practice in Itay Keren's
   "Scroll Back" (GDC 2015), in `CameraFollow`: a look-ahead that travels to

@@ -1,111 +1,240 @@
 {
   "hero": {
     "frame_size": [
-      192,
-      144
+      1152,
+      864
     ],
     "origin": [
-      96,
-      140
+      576,
+      840
     ],
     "anchor": "feet",
-    "ppu": 32,
+    "ppu": 192,
+    "filter": "bilinear",
     "animations": {
       "idle": {
         "file": "hero_idle.png",
         "frames": 4,
         "fps": 6,
-        "loop": true
+        "loop": true,
+        "frame_size": [
+          334,
+          495
+        ],
+        "origin": [
+          167,
+          489
+        ]
       },
       "run": {
         "file": "hero_run.png",
         "frames": 6,
         "fps": 10,
-        "loop": true
+        "loop": true,
+        "frame_size": [
+          320,
+          453
+        ],
+        "origin": [
+          160,
+          447
+        ]
       },
       "skid": {
         "file": "hero_skid.png",
         "frames": 1,
         "fps": 1,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          274,
+          430
+        ],
+        "origin": [
+          137,
+          424
+        ]
       },
       "jump": {
         "file": "hero_jump.png",
         "frames": 3,
         "fps": 8,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          294,
+          501
+        ],
+        "origin": [
+          147,
+          495
+        ]
       },
       "fall": {
         "file": "hero_fall.png",
         "frames": 2,
         "fps": 6,
-        "loop": true
+        "loop": true,
+        "frame_size": [
+          344,
+          511
+        ],
+        "origin": [
+          172,
+          505
+        ]
       },
       "land": {
         "file": "hero_land.png",
         "frames": 2,
         "fps": 15,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          334,
+          492
+        ],
+        "origin": [
+          167,
+          486
+        ]
       },
       "dash": {
         "file": "hero_dash.png",
         "frames": 2,
         "fps": 12,
-        "loop": true
+        "loop": true,
+        "frame_size": [
+          284,
+          453
+        ],
+        "origin": [
+          142,
+          447
+        ]
       },
       "wall": {
         "file": "hero_wall.png",
         "frames": 2,
         "fps": 6,
-        "loop": true
+        "loop": true,
+        "frame_size": [
+          344,
+          511
+        ],
+        "origin": [
+          172,
+          505
+        ]
       },
       "glide": {
         "file": "hero_glide.png",
         "frames": 2,
         "fps": 4,
-        "loop": true
+        "loop": true,
+        "frame_size": [
+          344,
+          511
+        ],
+        "origin": [
+          172,
+          505
+        ]
       },
       "double_jump": {
         "file": "hero_double_jump.png",
         "frames": 4,
         "fps": 20,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          294,
+          501
+        ],
+        "origin": [
+          147,
+          495
+        ]
       },
       "attack": {
         "file": "hero_attack.png",
         "frames": 5,
         "fps": 18,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          516,
+          771
+        ],
+        "origin": [
+          258,
+          765
+        ]
       },
       "cast": {
         "file": "hero_cast.png",
         "frames": 3,
         "fps": 14,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          390,
+          656
+        ],
+        "origin": [
+          195,
+          650
+        ]
       },
       "slam": {
         "file": "hero_slam.png",
         "frames": 2,
         "fps": 1,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          516,
+          771
+        ],
+        "origin": [
+          258,
+          765
+        ]
       },
       "hurt": {
         "file": "hero_hurt.png",
         "frames": 2,
         "fps": 10,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          322,
+          490
+        ],
+        "origin": [
+          161,
+          484
+        ]
       },
       "heal": {
         "file": "hero_heal.png",
         "frames": 4,
         "fps": 6,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          248,
+          453
+        ],
+        "origin": [
+          124,
+          447
+        ]
       },
       "death": {
         "file": "hero_death.png",
         "frames": 6,
         "fps": 8,
-        "loop": false
+        "loop": false,
+        "frame_size": [
+          448,
+          478
+        ],
+        "origin": [
+          224,
+          472
+        ]
       }
     }
   },
